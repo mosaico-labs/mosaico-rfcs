@@ -6,9 +6,11 @@
 
 ## Motivation
 
-Queries are currently unable to handle the case of topics with the same Ontology Tag but schema fields with different type or missing schema fields ([#967](https://github.com/mosaico-labs/mosaico/discussions/967)). By applying the proposed solution, we won't have to care about the problem anymore.
+Allowing more than one schema per Ontology Tag causes two problems:
+- queries are unable to handle the case of topics with the same Ontology Tag but schema fields with different type or missing schema fields ([#967](https://github.com/mosaico-labs/mosaico/discussions/967));
+- `mosaicod` has to keep track of different versions of schemas linked to an Ontology Tag on the SQL DB (currently disambiguated with the `(ontology_tag, schema_hash)` tuple).
 
-As a side note, this would also simplify other aspects. For instance, by applying this RFC we wouldn't need to keep track of different versions of schemas linked to an Ontology Tag on the SQL DB (currently disambiguated with the `(ontology_tag, schema_hash)` tuple).
+The proposed design solves both.
 
 ## Design
 
